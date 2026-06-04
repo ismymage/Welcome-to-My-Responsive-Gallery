@@ -1,0 +1,157 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 10px;
+}
+
+figure {
+    margin: 0;
+    background-color: #f9f9f9;
+    color: #222222;
+    border: 2px solid #dddddd;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (min-width: 772px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        border-radius: 50%;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        justify-content: center;
+        position: relative;
+        padding: 0;
+    }
+
+    figure img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+
+    figure figcaption {
+        position: absolute;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.85);
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        z-index: 2;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    figure:last-of-type {
+        grid-column: span 2;
+        border-radius: 20px;
+        aspect-ratio: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    figure:last-of-type img {
+        position: static;
+        height: 300px;
+    }
+
+    figure:last-of-type figcaption {
+        position: static;
+        background: #f9f9f9;
+        padding: 0;
+    }
+}
+
+@media (min-width: 992px) {
+    figure {
+        border-radius: 0 !important;
+        aspect-ratio: auto;
+        position: static;
+        padding: 15px;
+    }
+
+    figure img {
+        position: static;
+        height: auto;
+    }
+
+    figure figcaption {
+        position: static;
+        background: transparent;
+        padding: 0;
+    }
+
+    figure:last-of-type {
+        grid-column: auto;
+        aspect-ratio: auto;
+    }
+
+    figure:last-of-type img {
+        height: auto;
+    }
+
+    figure:nth-of-type(3n) {
+        grid-column: span 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+    
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #ffffff;
+    }
+
+    h1 {
+        color: #ffffff;
+    }
+
+    figure {
+        background-color: #1e1e1e;
+        color: #fff9ae;
+        border-color: #000000;
+    }
+
+    figure figcaption {
+        background: rgba(30, 30, 30, 0.85) !important;
+        color: #fff9ae !important;
+    }
+}
